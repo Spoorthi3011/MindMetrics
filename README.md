@@ -1,6 +1,6 @@
 # MindMetrics | Mental health services in England
 
-[Open the five-page Power BI report (PDF)](docs/MindMetrics.pdf)
+[Open the five-page Power BI report (PDF)](docs/MindMetrics.pdf) · [Download the interactive Power BI report (.pbix)](https://github.com/Spoorthi3011/MindMetrics/raw/refs/heads/main/powerbi/MindMetrics.pbix)
 
 In August 2026, 2.34 million people in England had open mental health referrals. How long were people waiting, how did detention rates vary across groups, and where could gaps in reporting affect comparisons?
 
@@ -46,7 +46,14 @@ Suppressed values cannot be treated as zero. The provider percentage covers a si
 | Historical forecasting | [Model comparison](python/forecasting_models.py) · [Final evaluation](python/final_evaluation.py) | [Validation](reports/05_model_comparison.csv) · [Test predictions](reports/08_final_test_predictions.csv) · [Test metrics](reports/09_final_test_metrics.csv) |
 | Recent projections | [Rolling validation and forecasting](python/recent_forecasting.py) | [Model comparison](reports/10_recent_model_comparison.csv) · [Three-month forecast](reports/11_recent_forecast.csv) |
 
-The [Python scripts](python/) use [these dependencies](requirements.txt). To run the database-backed analysis, supply the source data and configure the environment variables in [db_connection.py](python/db_connection.py) locally. The raw data, local credentials and Power BI workbook are excluded. The PDF and [saved outputs](reports/) can be reviewed without database access.
+The [Python scripts](python/) use [these dependencies](requirements.txt). To run the database-backed analysis, supply the source data and configure the environment variables in [db_connection.py](python/db_connection.py) locally. Raw source files and local credentials are excluded. The PDF and [saved outputs](reports/) can be reviewed without database access.
+
+## Open and refresh the Power BI report
+
+Open [MindMetrics.pbix](powerbi/MindMetrics.pbix) in Power BI Desktop to explore the saved data. Skip refresh if you only want to browse the five pages.
+
+- **Forecast CSVs** — Download or clone the repository. In Power Query Editor, go to **Home → Manage Parameters** and set `ReportsFolder` to the full path of the extracted `reports` folder, including the final backslash. The default is `C:\MindMetrics\reports\`. Choose **Close & Apply**. All five CSV queries use this parameter.
+- **Full refresh** — The other seven queries require a populated PostgreSQL database. The workbook points to `mindmetrics` on `localhost:5432`. Use **Data source settings** to change the connection and enter your own credentials. The `gold` schema must provide `v_core_kpis`, `v_data_quality`, `v_eip_waiting`, `v_forecasting_dataset`, `v_national_performance`, `v_provider_performance` and `v_health_inequalities`. The CSV files alone cannot refresh these queries.
 
 **Source** — NHS England, Mental Health Services Data Set (MHSDS), August 2026 reporting and historical series. [NHS England mental health statistics](https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
