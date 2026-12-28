@@ -37,7 +37,16 @@ Suppressed values cannot be treated as zero. The provider percentage covers a si
 - [PostgreSQL view](sql/health_inequalities.sql) defines the demographic groups, sorting and unknown flags. It requires the existing silver.monthly_statistics table and gold schema. Counts and rates are separate measures. Do not sum rates across groups.
 - Run `python checks/check_metrics.py` with Python 3 to verify six calculations using embedded aggregate figures. This check does not retrain the models.
 
-This portfolio snapshot includes the exported report, selected SQL and calculation checks. The source database, interactive Power BI file and training pipeline are outside this snapshot.
+## Code and results
+
+| Stage | Code | Output |
+| --- | --- | --- |
+| PostgreSQL setup and ingestion | [Schema](sql/01_setup/mindmetrics_schema.sql) · [Time series loader](sql/02_ingestion/load_time_series.ps1) · [SQL import](sql/02_ingestion/load_time_series.sql) | Local PostgreSQL database |
+| Time series diagnostics | [Trend analysis](python/trend_analysis.py) · [Stationarity tests](python/stationarity_diagnostics.py) | [Monthly trends](reports/01_mental_health_trends.png) · [Diagnostics](reports/04_stationarity_diagnostics.csv) |
+| Historical forecasting | [Model comparison](python/forecasting_models.py) · [Final evaluation](python/final_evaluation.py) | [Validation](reports/05_model_comparison.csv) · [Test predictions](reports/08_final_test_predictions.csv) · [Test metrics](reports/09_final_test_metrics.csv) |
+| Recent projections | [Rolling validation and forecasting](python/recent_forecasting.py) | [Model comparison](reports/10_recent_model_comparison.csv) · [Three-month forecast](reports/11_recent_forecast.csv) |
+
+The [Python scripts](python/) use [these dependencies](requirements.txt). To run the database-backed analysis, supply the source data and configure the environment variables in [db_connection.py](python/db_connection.py) locally. The raw data, local credentials and Power BI workbook are excluded. The PDF and [saved outputs](reports/) can be reviewed without database access.
 
 **Source** — NHS England, Mental Health Services Data Set (MHSDS), August 2026 reporting and historical series. [NHS England mental health statistics](https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
